@@ -24,7 +24,7 @@ pipeline {
         stage('Docker Image push'){
             steps
             withCredentials([string(credentialsId: 'docker_pwd', variable: 'docker_pwd')]) {
-                   sh 'docker login -u suffixscope -p ${docker_pwd}'
+                   sh 'docker login -u akashezy -p ${docker_pwd}'
                    sh 'docker push akashezy/products_api'
             }
             }
