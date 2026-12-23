@@ -1,15 +1,15 @@
 -- -----------------------------------------------------
 -- Schema fullstack
 -- -----------------------------------------------------
-DROP SCHEMA IF EXISTS `vinodses_ecomm`;
+DROP SCHEMA IF EXISTS `akash_ecomm`;
 
-CREATE SCHEMA `vinodses_ecomm`;
-USE `vinodses_ecomm` ;
+CREATE SCHEMA `akash_ecomm`;
+USE `akash_ecomm` ;
 
 -- -----------------------------------------------------
 -- Table `fullstack`.`product_category`
 -- -----------------------------------------------------
-CREATE TABLE IF NOT EXISTS `vinodses_ecomm`.`product_category` (
+CREATE TABLE IF NOT EXISTS `akash_ecomm`.`product_category` (
   `id` BIGINT(20) NOT NULL AUTO_INCREMENT,
   `category_name` VARCHAR(255) NULL DEFAULT NULL,
   PRIMARY KEY (`id`))
@@ -19,7 +19,7 @@ AUTO_INCREMENT = 1;
 -- -----------------------------------------------------
 -- Table `fullstack`.`product`
 -- -----------------------------------------------------
-CREATE TABLE IF NOT EXISTS `vinodses_ecomm`.`product` (
+CREATE TABLE IF NOT EXISTS `akash_ecomm`.`product` (
   `id` BIGINT(20) NOT NULL AUTO_INCREMENT,
   `title` VARCHAR(255) DEFAULT NULL,
   `name` VARCHAR(255) DEFAULT NULL,
