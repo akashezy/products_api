@@ -16,7 +16,7 @@ spec:
   spec:
     containers:
     - name: productscontainer
-      image: akashezy/products
+      image: akashezy/products_api
       ports:
       - containerPort: 8080
 ---
