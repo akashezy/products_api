@@ -1,10 +1,8 @@
 -- -----------------------------------------------------
 -- Schema fullstack
 -- -----------------------------------------------------
-DROP SCHEMA IF EXISTS `akashezy_ecomm`;
-
-CREATE SCHEMA `akashezy_ecomm`;
-USE `akashezy_ecomm` ;
+CREATE SCHEMA IF NOT EXISTS `akashezy_ecomm`;
+USE `akashezy_ecomm`;
 
 -- -----------------------------------------------------
 -- Table `fullstack`.`product_category`
