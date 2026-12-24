@@ -23,24 +23,14 @@ pipeline {
                     )
                 ]) {
                     sh '''
-                        set +x
-                        set -eu
-                        export MYSQL_PWD="$DB_PASS"
+    set +x
+    set -eu
+    export MYSQL_PWD="$DB_PASS"
 
-                        TABLE_COUNT=$(mysql -h 172.31.6.154 -u "$DB_USER" -N -e "SELECT COUNT(*) FROM information_schema.tables WHERE table_schema='akashezy_ecomm' AND table_name IN ('product', 'product_category');")
+    mysql -h 172.31.6.154 -u "$DB_USER" < DB_Setup.sql
 
-                        if [ "$TABLE_COUNT" -eq 0 ]; then
-                            echo "Initializing MySQL database"
-                            mysql -h 172.31.6.154 -u "$DB_USER" < DB_Setup.sql
-                        elif [ "$TABLE_COUNT" -eq 2 ]; then
-                            echo "Database tables already exist. Skipping initialization."
-                        else
-                            echo "Database initialization is incomplete."
-                            exit 1
-                        fi
-
-                        unset MYSQL_PWD
-                    '''
+    unset MYSQL_PWD
+'''
                 }
             }
         }
